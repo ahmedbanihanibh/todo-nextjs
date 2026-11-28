@@ -79,10 +79,8 @@ async function processPull(req: PullRequest, userID: string) {
 
   for (const [key, value, deleted] of entries) {
     if (deleted) {
-      res.patch.push({
-        op: "del",
-        key,
-      });
+      // Deleted rows are tombstones; nothing for the client to render.
+      continue;
     } else {
       res.patch.push({
         op: "put",
