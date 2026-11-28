@@ -138,8 +138,10 @@ async function processPush(push: PushRequest, userID: string) {
     await Promise.all([
       ...[...clients.values()].map((c) => updateClient(executor, c)),
       setGlobalVersion(executor, nextVersion),
-      tx.flush(),
     ]);
+
+    // Flush the cached writes without holding the response.
+    void tx.flush();
 
     // No need to explicitly poke, Supabase realtime stuff will fire a change
     // because the space table changed.
