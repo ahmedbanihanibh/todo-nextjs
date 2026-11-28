@@ -35,7 +35,9 @@ type PushRequest = z.infer<typeof pushRequestSchema>;
 
 export async function POST(req: NextRequest) {
   const requestBody = await req.json();
-  const userID = req.cookies.get("userID")?.value ?? "anon";
+  // Reverse proxies and the mobile client send the user in x-user-id.
+  const userID =
+    req.headers.get("x-user-id") ?? req.cookies.get("userID")?.value ?? "anon";
 
   console.log("Processing push", JSON.stringify(requestBody, null, ""));
 
