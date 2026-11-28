@@ -54,7 +54,8 @@ export const mutators = {
   // the UI to reflect the changes.
   createTodo: async (tx: WriteTransaction, todo: Omit<Todo, "sort">) => {
     const todos = await listTodos(tx);
-    todos.sort((t1, t2) => t1.sort - t2.sort);
+    // Newest first, so the todo we append sorts after the one at the head.
+    todos.sort((t1, t2) => t2.sort - t1.sort);
 
     const maxSort = todos.pop()?.sort ?? 0;
     await tx.set(todo.id, { ...todo, sort: maxSort + 1 });
