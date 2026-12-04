@@ -2,7 +2,7 @@ export const runtime = "nodejs";
 import { NextRequest, NextResponse } from "next/server";
 import { tx } from "../../../../src/backend/pg";
 
-const MAX_IDS = 200;
+const MAX_IDS = 300;
 
 // GET /api/todos/export?ids=a,b,c[&order=sort]
 // Returns the todos with the given ids as JSON.
