@@ -31,5 +31,5 @@ Follow the setup steps above: create a Supabase project, copy `.env.example` to 
 
 ```sh
 npm install
-npm run dev
+pnpm dev
 ```
