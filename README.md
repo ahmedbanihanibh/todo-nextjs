@@ -27,4 +27,9 @@ Running live at https://replicache-todo-nextjs.vercel.app/
 
 ## Running locally
 
-Copy `.env.example` to `.env.local`, set `SUPABASE_DATABASE_URL`, then run `npm install` and `npm run dev`.
+Follow the setup steps above: create a Supabase project, copy `.env.example` to `.env.local` and fill in all of the variables listed there (including `SUPABASE_DATABASE_URL`), then run:
+
+```sh
+npm install
+npm run dev
+```
