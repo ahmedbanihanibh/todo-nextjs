@@ -1,0 +1,12 @@
+:root {
+  --bg-surface: #141517;
+  --surface-raised: #1b1d21;
+  --bg-border: rgba(255, 255, 255, 0.08);
+  --label-title: #f3f4f6;
+  --label-base: #d1d5db;
+  --label-muted: #8b919d;
+  --accent-primary: #5e6ad2;
+  --radius-card: 12px;
+  --radius-inner: 4px;
+  --radius-control: 6px;
+}
