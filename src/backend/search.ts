@@ -15,7 +15,7 @@ export async function searchTodos(
   const rows = await executor.manyOrNone(
     `select value from entry
       where deleted = false and value::json->>'text' ilike $1
-      order by (value::json->>'sort')::float
+      order by (value::json->>'sort')::float, key
       limit $2 offset $3`,
     [`%${escapeLike(query)}%`, PAGE_SIZE, (page - 1) * PAGE_SIZE]
   );
