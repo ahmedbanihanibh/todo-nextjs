@@ -59,4 +59,32 @@ export const mutators = {
     const maxSort = todos.pop()?.sort ?? 0;
     await tx.set(todo.id, { ...todo, sort: maxSort + 1 });
   },
+
+  // Puts a copy of a todo right under the original. The caller makes the id of
+  // the copy, so that the client and the server create the same todo.
+  duplicateTodo: async (
+    tx: WriteTransaction,
+    { id, copyId }: { id: string; copyId: string }
+  ) => {
+    const original = await tx.get<Todo>(id);
+    if (!original) return;
+    const todos = await listTodos(tx);
+    todos.sort((t1, t2) => t1.sort - t2.sort);
+    const next = todos[todos.findIndex((t) => t.id === id) + 1];
+    const copy = {
+      ...original,
+      id: copyId,
+      completed: false,
+      sort: next ? (original.sort + next.sort) / 2 : original.sort + 1,
+    };
+    await tx.set(copy.id, copy);
+  },
+
+  // Deletes every completed todo in one go.
+  clearCompleted: async (tx: WriteTransaction) => {
+    const todos = await listTodos(tx);
+    for (const todo of todos) {
+      if (todo.completed) await tx.del(todo.id);
+    }
+  },
 };
