@@ -24,7 +24,6 @@
 // See https://doc.replicache.dev/how-it-works#sync-details for all the detail
 // on how Replicache syncs and resolves conflicts, but understanding that is not
 // required to get up and running.
-import { nanoid } from "nanoid";
 import { WriteTransaction } from "replicache";
 import { Todo, listTodos, TodoUpdate } from "./todo";
 
@@ -61,8 +60,12 @@ export const mutators = {
     await tx.set(todo.id, { ...todo, sort: maxSort + 1 });
   },
 
-  // Puts a copy of a todo right under the original.
-  duplicateTodo: async (tx: WriteTransaction, id: string) => {
+  // Puts a copy of a todo right under the original. The caller makes the id of
+  // the copy, so that the client and the server create the same todo.
+  duplicateTodo: async (
+    tx: WriteTransaction,
+    { id, copyId }: { id: string; copyId: string }
+  ) => {
     const original = await tx.get<Todo>(id);
     if (!original) return;
     const todos = await listTodos(tx);
@@ -70,7 +73,7 @@ export const mutators = {
     const next = todos[todos.findIndex((t) => t.id === id) + 1];
     const copy = {
       ...original,
-      id: nanoid(),
+      id: copyId,
       completed: false,
       sort: next ? (original.sort + next.sort) / 2 : original.sort + 1,
     };
@@ -80,8 +83,8 @@ export const mutators = {
   // Deletes every completed todo in one go.
   clearCompleted: async (tx: WriteTransaction) => {
     const todos = await listTodos(tx);
-    for (let i = 0; i < todos.length - 1; i++) {
-      if (todos[i].completed) await tx.del(todos[i].id);
+    for (const todo of todos) {
+      if (todo.completed) await tx.del(todo.id);
     }
   },
 };
